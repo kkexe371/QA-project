@@ -1,0 +1,486 @@
+{
+  "info": {
+    "name": "Sample REST API Test Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "56812672",
+    "_collection_link": "https://go.postman.co/collection/56812672-df037994-bf9d-40b6-a76b-ec7649bfcaac?source=collection_link",
+    "description": "Sanitized Postman collection template. Replace the reserved example base URL and blank secret variables with values from an authorized practice sandbox before running."
+  },
+  "item": [
+    {
+      "name": "Sign in",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Login status is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response is valid JSON\", function () {\r",
+              "    pm.response.json();\r",
+              "});\r",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"tester@example.test\",\n  \"password\": \"{{password}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/auth/login",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "auth",
+            "login"
+          ]
+        },
+        "description": "Example sign-in request."
+      }
+    },
+    {
+      "name": "Get authenticated profile",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{accessToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/auth/me",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "auth",
+            "me"
+          ]
+        },
+        "description": "Example authenticated profile request."
+      }
+    },
+    {
+      "name": "List records",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response is valid JSON\", function () {\r",
+              "    pm.response.json();\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response body is not empty\", function () {\r",
+              "    pm.expect(pm.response.text().trim()).to.not.be.empty;\r",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{accessToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/records",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "records"
+          ]
+        },
+        "description": "Example list-records request."
+      }
+    },
+    {
+      "name": "Create record",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Record creation returns a success status\", function () {\r",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response is valid JSON\", function () {\r",
+              "    pm.response.json();\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Content-Type is application/json\", function () {\r",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\"))\r",
+              "        .to.include(\"application/json\");\r",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Sample record\",\n  \"description\": \"Sample test data\",\n  \"status\": \"active\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/records",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "records"
+          ]
+        },
+        "description": "Example create-record request."
+      }
+    },
+    {
+      "name": "List users",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Users request returns 200 OK\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response is valid JSON\", function () {\r",
+              "    pm.response.json();\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Content-Type is application/json\", function () {\r",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\"))\r",
+              "        .to.include(\"application/json\");\r",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/users",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "users"
+          ]
+        },
+        "description": "Example list-users request."
+      }
+    },
+    {
+      "name": "List records",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Records request returns 200 OK\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response is valid JSON\", function () {\r",
+              "    pm.response.json();\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Content-Type is application/json\", function () {\r",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\"))\r",
+              "        .to.include(\"application/json\");\r",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{accessToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/records",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "records"
+          ]
+        },
+        "description": "Example list-records request."
+      }
+    },
+    {
+      "name": "Get record by ID",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response is valid JSON\", function () {\r",
+              "    pm.response.json();\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Returned record matches the requested ID\", function () {\r",
+              "    const body = pm.response.json();\r",
+              "\r",
+              "    pm.expect(body.data).to.be.an(\"object\");\r",
+              "    pm.expect(body.data.id).to.eql(\r",
+              "        pm.collectionVariables.get(\"recordId\")\r",
+              "    );\r",
+              "});\r",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{accessToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/records/{{recordId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "records",
+            "{{recordId}}"
+          ]
+        },
+        "description": "Example get-record-by-ID request."
+      }
+    },
+    {
+      "name": "Create user",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"User creation returns a success status\", function () {\r",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response is valid JSON\", function () {\r",
+              "    pm.response.json();\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response indicates success\", function () {\r",
+              "    const body = pm.response.json();\r",
+              "    pm.expect(body.success).to.eql(true);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response does not expose the password\", function () {\r",
+              "    const requestBody = JSON.parse(\r",
+              "        pm.variables.replaceIn(pm.request.body.raw)\r",
+              "    );\r",
+              "\r",
+              "    pm.expect(pm.response.text())\r",
+              "        .to.not.include(requestBody.password);\r",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Sample User\",\n  \"email\": \"new.user@example.test\",\n  \"status\": \"active\",\n  \"countryCode\": \"+1\",\n  \"phone\": \"5550100\",\n  \"password\": \"{{password}}\",\n  \"role\": \"user\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/users",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "users"
+          ]
+        },
+        "description": "Example create-user request."
+      }
+    },
+    {
+      "name": "Update record",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Updated sample record\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/records/{{recordId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "records",
+            "{{recordId}}"
+          ]
+        },
+        "description": "Example update-record request."
+      }
+    },
+    {
+      "name": "Delete record",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"record deletion succeeds\", function () {\r",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 204]);\r",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/records/{{recordId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "records",
+            "{{recordId}}"
+          ]
+        },
+        "description": "Example delete-record request."
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://api.example.test",
+      "type": "string",
+      "description": "Reserved placeholder. Replace with an authorized sandbox URL before running."
+    },
+    {
+      "key": "accessToken",
+      "value": "",
+      "type": "any",
+      "secret": true,
+      "description": "Set locally; do not commit a real token."
+    },
+    {
+      "key": "password",
+      "value": "",
+      "type": "any",
+      "secret": true,
+      "description": "Set locally; do not commit a real password."
+    },
+    {
+      "key": "recordId",
+      "value": "12345",
+      "type": "string",
+      "description": "Sample record identifier."
+    }
+  ]
+}

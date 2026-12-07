@@ -17,8 +17,14 @@ I practised REST API testing with Postman and API documentation in a sandbox env
 - Record update: HTTP 200; the response showed the updated value.
 - Test account creation: HTTP 201; 4 of 4 Postman checks passed.
 
-## Tools and artifact status
+## Collection
 
-Postman, REST APIs, and JSON. The exported Postman collection is not included yet, so this README documents the training exercise but is not a runnable API collection.
+- [`Sample-REST-API-Tests.postman_collection.json`](Sample-REST-API-Tests.postman_collection.json): a sanitized Postman v2.1 template with ten example requests.
 
-No company names, real service URLs, access tokens, or credentials are included.
+## Run the template
+
+Import the JSON into Postman, then replace the reserved `baseUrl` placeholder with an authorized sandbox URL. Set `accessToken` and `password` locally in Postman; do not commit real values or environment exports.
+
+The collection uses generic routes and sample data. It is a template and will not run against the original service without adapting it to an authorized test API.
+
+No company names, private URLs, access tokens, or credentials are included.
